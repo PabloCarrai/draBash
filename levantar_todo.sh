@@ -19,7 +19,7 @@ verificar_permisos(){
 	  echo "Error: Este script debe ejecutarse con permisos de administrador (usa sudo)." >&2
 	  exit 1
 	else:
-	 actualizar_paqueteria  
+	  actualizar_paqueteria  
 	fi
 }
 
