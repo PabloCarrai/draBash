@@ -3,4 +3,34 @@
 
 echo "Arrancando"
 
- 
+
+
+
+
+actualizar_paqueteria(){
+        echo "Actualizando paqueteria"
+	export DEBIAN_FRONTEND=noninteractive
+	apt-get update -qq > /dev/null 2>&1
+	apt-get upgrade -y -qq \
+	  -o Dpkg::Options::="--force-confdef" \
+	  -o Dpkg::Options::="--force-confold" > /dev/null 2>&1
+	apt-get autoremove -y -qq > /dev/null 2>&1
+	apt-get autoclean -qq > /dev/null 2>&1
+}
+
+
+verificar_permisos(){
+	if [[ "$EUID" -ne 0 ]]; then
+	  echo "Error: Este script debe ejecutarse con permisos de administrador (usa sudo)." >&2
+	  exit 1
+	else:
+	  echo "Tenes permisos..."
+	fi
+}
+
+
+
+
+
+verificar_permisos
+actualizar_paqueteria 
