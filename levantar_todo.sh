@@ -8,6 +8,7 @@ mover_cgi(){
 	   echo "Moviendo script cgi como la vecina manda"
 	   mv $archivo $dest
 	   chmod +755 $dest
+	   chown root:root $dest
 	else
 	   exit 1
 	fi
