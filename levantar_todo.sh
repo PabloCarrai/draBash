@@ -3,6 +3,8 @@ set -euo pipefail
 
 actualizar_paqueteria() {
   echo "Actualizando paqueteria..."
+  printf '%s\n' 'grub-pc grub-pc/install_devices multiselect /dev/sda' | debconf-set-selections
+  DEBIAN_FRONTEND=noninteractive dpkg --configure -a
   export DEBIAN_FRONTEND=noninteractive
   apt-get update -qq
   apt-get upgrade -y -qq \
