@@ -1,6 +1,13 @@
 #!/bin/bash
 set -euo pipefail
 
+mover_cgi(){
+	archivo=$(find /home -type file -name '*.cgi' print -quit)
+	dest="/usr/lib/cgi-bin/"
+	echo $archivo
+	echo $dest
+}
+
 actualizar_paqueteria() {
   echo "Actualizando paqueteria..."
   printf '%s\n' 'grub-pc grub-pc/install_devices multiselect /dev/sda' | debconf-set-selections
@@ -25,8 +32,9 @@ instalar_apache_cgi() {
 
 if [[ "$EUID" -eq 0 ]]; then
   echo "Arrancando..."
-  actualizar_paqueteria
-  instalar_apache_cgi
+  #actualizar_paqueteria
+  #instalar_apache_cgi
+  mover_cgi
   echo "Proceso completado correctamente."
 else
   echo "Error: Este script debe ejecutarse con permisos de administrador (usa sudo)." >&2
