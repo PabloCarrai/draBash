@@ -22,4 +22,6 @@ verificar_permisos(){
 	fi
 }
 
+echo $(date) > Logs
 verificar_permisos
+echo $(date) >> Logs
