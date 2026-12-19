@@ -15,13 +15,15 @@ actualizar_paqueteria(){
 verificar_permisos(){
 	if [[ "$EUID" -eq 0 ]]; then
 	  echo "Arrancando"
+	  echo $(date) > Logs
 	  actualizar_paqueteria 
 	else
-	  echo "Error: Este script debe ejecutarse con permisos de administrador (usa sudo)." >&2
+	  echo "Error: Este script debe ejecutarse con permisos de administrador (usa sudo)."
+	  echo $(date) >> Logs
 	  exit 1	   
 	fi
 }
 
-echo $(date) > Logs
+
 verificar_permisos
-echo $(date) >> Logs
+
