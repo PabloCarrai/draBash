@@ -2,7 +2,7 @@
 set -euo pipefail
 
 mover_cgi(){
-	archivo=$(find /home -type file -name '*.cgi' print -quit)
+	archivo=$(find /home -type f -name '*.cgi' print -quit)
 	dest="/usr/lib/cgi-bin/"
 	echo $archivo
 	echo $dest
