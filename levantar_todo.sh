@@ -37,12 +37,18 @@ instalar_apache_cgi() {
 }
 
 copiar_index_nuevo(){
+ 	archivoindex=$(find /home -type f -name '*.chtml' -print -quit)
+
   destinoweb="/var/www/html/"
   archivoweb=$(compgen -G "${destinoweb}*.html" | head -n 1)
   if [ -f "$archivoweb" ]; then
-    echo "Existe ${archivoweb}"
-  else
-    echo "No existe ningún .html en ${destinoweb}"
+    echo "Eliminando cosas que no nos sirven ${archivoweb}"
+    rm "$archivoweb"
+    cp "$archivoindex" "$destinoweb"
+    chown www-data:www-data "$archivoindex"
+    chmod +644 "$archivoindex"
+    systemctl restart apache2
+    echo "$(hostname -I|awk '{print $1}')"
   fi
 }
 
