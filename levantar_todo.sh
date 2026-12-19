@@ -38,13 +38,19 @@ instalar_apache_cgi() {
 
 copiar_index_nuevo(){
   destinoweb="/var/www/html/"
-  archivoweb="$destinoweb"*.html
+  archivoweb=$(compgen -G "${destinoweb}*.html" | head -n 1)
   if [ -f "$archivoweb" ]; then
     echo "Existe ${archivoweb}"
   else
-    echo "No existe ${archivoweb}"
+    echo "No existe ningún .html en ${destinoweb}"
   fi
 }
+
+
+
+
+
+
 
 if [[ "$EUID" -eq 0 ]]; then
   echo "Arrancando..."
