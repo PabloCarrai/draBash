@@ -44,18 +44,12 @@ copiar_index_nuevo(){
     echo "Eliminando cosas que no nos sirven ${archivoweb}"
     rm "$archivoweb"
     cp "$archivoindex" "$destinoweb"
-    chown www-data:www-data "$archivoindex"
-    chmod +644 "$archivoindex"
+    chown www-data:www-data "$destinoweb"*.html
+    chmod +644 "$destinoweb"*.html
     systemctl restart apache2
     echo "$(hostname -I|awk '{print $1}')"
   fi
 }
-
-
-
-
-
-
 
 if [[ "$EUID" -eq 0 ]]; then
   echo "Arrancando..."
