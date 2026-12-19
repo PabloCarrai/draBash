@@ -4,8 +4,12 @@ set -euo pipefail
 mover_cgi(){
 	archivo=$(find /home -type f -name '*.cgi' -print -quit)
 	dest="/usr/lib/cgi-bin/"
-	echo $archivo
-	echo $dest
+	if [[ -d "$dest" ]]; then
+	   echo "Moviendo script cgi como la vecina manda"
+	   mv $archivo $dest
+	   chmod +755 $dest
+	else
+	   exit 1
 }
 
 actualizar_paqueteria() {
