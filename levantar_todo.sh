@@ -38,8 +38,8 @@ instalar_apache_cgi() {
 
 if [[ "$EUID" -eq 0 ]]; then
   echo "Arrancando..."
-  #actualizar_paqueteria
-  #instalar_apache_cgi
+  actualizar_paqueteria
+  instalar_apache_cgi
   mover_cgi
   echo "Proceso completado correctamente."
 else
