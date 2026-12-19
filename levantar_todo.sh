@@ -7,7 +7,7 @@ mover_cgi(){
 	if [[ -d "$dest" ]]; then
 	   echo "Moviendo script cgi como la vecina manda"
 	   cp $archivo $dest
-	   chmod +755 $dest
+	   chmod +755 "$dest"*.cgi
 	   chown root:root $dest
 	else
 	   exit 1
