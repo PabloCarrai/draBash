@@ -16,7 +16,7 @@ verificar_permisos(){
 	if [[ "$EUID" -eq 0 ]]; then
 	  echo "Arrancando"
 	  actualizar_paqueteria 
-	else:
+	else
 	  echo "Error: Este script debe ejecutarse con permisos de administrador (usa sudo)." >&2
 	  exit 1	   
 	fi
