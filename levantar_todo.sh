@@ -47,9 +47,9 @@ copiar_index_nuevo(){
 
 if [[ "$EUID" -eq 0 ]]; then
   echo "Arrancando..."
-  #actualizar_paqueteria
-  #instalar_apache_cgi
-  #mover_cgi
+  actualizar_paqueteria
+  instalar_apache_cgi
+  mover_cgi
   copiar_index_nuevo
   echo "Proceso completado correctamente."
 else
