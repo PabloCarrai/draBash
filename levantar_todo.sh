@@ -15,11 +15,11 @@ actualizar_paqueteria(){
 }
 
 verificar_permisos(){
-	if [[ "$EUID" -ne 0 ]]; then
-	  echo "Error: Este script debe ejecutarse con permisos de administrador (usa sudo)." >&2
-	  exit 1
+	if [[ "$EUID" -eq 0 ]]; then
+	  actualizar_paqueteria 
 	else:
-	  actualizar_paqueteria  
+	  echo "Error: Este script debe ejecutarse con permisos de administrador (usa sudo)." >&2
+	  exit 1	   
 	fi
 }
 
