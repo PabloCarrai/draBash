@@ -36,11 +36,21 @@ instalar_apache_cgi() {
   systemctl enable apache2 >/dev/null 2>&1 || true
 }
 
+copiar_index_nuevo(){
+  destinoweb="/var/www/html/"
+  archivoweb="$destinoweb"*.html
+  if [ -f "$archivoweb" ]; then
+    echo "Existe ${archivoweb}"
+  else
+    echo "No existe ${archivoweb}"
+}
+
 if [[ "$EUID" -eq 0 ]]; then
   echo "Arrancando..."
-  actualizar_paqueteria
-  instalar_apache_cgi
-  mover_cgi
+  #actualizar_paqueteria
+  #instalar_apache_cgi
+  #mover_cgi
+  copiar_index_nuevo
   echo "Proceso completado correctamente."
 else
   echo "Error: Este script debe ejecutarse con permisos de administrador (usa sudo)." >&2
