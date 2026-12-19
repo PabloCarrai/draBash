@@ -5,5 +5,7 @@
 - [X] Instalar Apache2
 - [X] Instalar cgi y habilitarlo
 - [X] Mover el script cgi
-- [ ] Mover la pagina al servidor apache2
-- [ ] Ver tema permisos en la pagina y en el cgi
+- [X] Mover la pagina al servidor apache2
+- [X] Ver tema permisos en la pagina y en el cgi
+
+>> Listorti. A seguir con otras cosas. 
