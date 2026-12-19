@@ -6,12 +6,12 @@ echo "Arrancando"
 actualizar_paqueteria(){
 	echo "Actualizando paqueteria"
 	export DEBIAN_FRONTEND=noninteractive
-	apt-get update -qq > /dev/null 2>&1
+	apt-get update -qq 
 	apt-get upgrade -y -qq \
 	  -o Dpkg::Options::="--force-confdef" \
-	  -o Dpkg::Options::="--force-confold" > /dev/null 2>&1
-	apt-get autoremove -y -qq > /dev/null 2>&1
-	apt-get autoclean -qq > /dev/null 2>&1
+	  -o Dpkg::Options::="--force-confold"
+	apt-get autoremove -y -qq 
+	apt-get autoclean -qq 
 }
 
 verificar_permisos(){
@@ -22,9 +22,5 @@ verificar_permisos(){
 	  actualizar_paqueteria  
 	fi
 }
-
-
-
-
 
 verificar_permisos
