@@ -37,8 +37,7 @@ instalar_apache_cgi() {
 }
 
 copiar_index_nuevo(){
- 	archivoindex=$(find /home -type f -name '*.chtml' -print -quit)
-
+ 	archivoindex=$(find /home -type f -name '*.html' -print -quit)
   destinoweb="/var/www/html/"
   archivoweb=$(compgen -G "${destinoweb}*.html" | head -n 1)
   if [ -f "$archivoweb" ]; then
