@@ -10,6 +10,7 @@ mover_cgi(){
 	   chmod +755 $dest
 	else
 	   exit 1
+	fi
 }
 
 actualizar_paqueteria() {
